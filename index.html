@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jaime Portfolio</title>
+    <style>
+      @font-face {
+        font-family: 'Badeen Display';
+        src: url('./BadeenDisplay-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'Instrument Serif';
+        src: url('./InstrumentSerif-Italic.ttf') format('truetype');
+        font-weight: 400;
+        font-style: italic;
+      }
+
+      @font-face {
+        font-family: 'Instrument Serif';
+        src: url('./InstrumentSerif-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      :root {
+        --bg: #09090b;
+        --panel: #f5f0e9;
+        --text: #f3efe9;
+        --muted: rgba(255,255,255,0.7);
+        --line: rgba(255,255,255,0.18);
+        --pink: #f14072;
+        --cursor-size: 24px;
+        --cursor-size-hover: 34px;
+        --cursor-size-image: 58px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Arial', sans-serif;
+        cursor: none;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      a, button, [role="button"], .interactive {
+        cursor: none;
+      }
+
+      .page {
+        width: min(1500px, calc(100vw - 48px));
+        margin: 0 auto;
+        padding: 8px 0 20px;
+      }
+
+      /* NAV */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: min(1500px, calc(100vw - 48px));
+        margin: 0 auto;
+        padding: 1.1rem 0;
+        background: rgba(9, 9, 11, 0.72);
+        backdrop-filter: blur(10px) saturate(1.1);
+        -webkit-backdrop-filter: blur(10px) saturate(1.1);
+      }
+
+      .nav-logo {
+        font-family: 'Badeen Display', serif;
+        font-style: normal;
+        font-size: 1.3rem;
+        color: var(--panel);
+        letter-spacing: 0.01em;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(1.2rem, 2.4vw, 2.4rem);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.72);
+        text-decoration: none;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--pink);
+      }
+
+      .nav-toggle {
+        display: none;
+      }
+
+      @media (max-width: 640px) {
+        .nav-links {
+          gap: 1rem;
+        }
+
+        .nav-links a {
+          font-size: 0.72rem;
+          letter-spacing: 0.08em;
+        }
+      }
+
+      .hero {
+        position: relative;
+        min-height: 86vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 0;
+      }
+
+      .hero-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .hero-name-wrap {
+        position: relative;
+        display: inline-block;
+      }
+
+      .hero-name {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        font-family: 'Badeen Display', serif;
+        font-style: normal;
+        font-size: clamp(7rem, 14vw, 19rem);
+        line-height: 0.72;
+        letter-spacing: 0.02em;
+        color: var(--panel);
+        text-transform: uppercase;
+      }
+
+      .hero-sub {
+        position: relative;
+        z-index: 2;
+        margin-top: 0.7rem;
+        margin-left: 44%;
+        display: inline-block;
+        font-family: 'Instrument Serif', serif;
+        font-style: italic;
+        font-weight: 800;
+        font-size: clamp(2.4rem, 4.5vw, 6rem);
+        line-height: 0.9;
+        color: var(--pink);
+        letter-spacing: -0.04em;
+      }
+
+      .about-wrap {
+        padding-top: 2rem;
+      }
+
+      .about-visual {
+        width: min(100%, 1500px);
+        margin: 0 auto 6.5rem;
+        border-radius: 28px 28px 28px 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: none;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .about-visual img {
+        display: block;
+        width: 100%;
+        height: clamp(220px, 34vw, 420px);
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.05) brightness(0.9);
+        transition: filter 0.4s ease;
+      }
+
+      .about-box {
+        position: relative;
+        width: min(100%, 1100px);
+        margin: 0 auto;
+        padding: clamp(1.5rem, 3vw, 3rem);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px 28px 28px 28px;
+        overflow: hidden;
+      }
+
+      .about-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+        pointer-events: none;
+      }
+
+      .about-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .about-kicker {
+        color: var(--pink);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .about-title {
+        margin: 0 0 1rem;
+        font-family: 'Instrument Serif', serif;
+        font-style: normal;
+        font-weight: 400;
+        font-size: clamp(2.5rem, 5vw, 5rem);
+        line-height: 0.9;
+        letter-spacing: 0.01em;
+        color: var(--panel);
+      }
+
+      .about-text {
+        max-width: 680px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.1rem;
+        line-height: 1.7;
+      }
+
+      .plain-section {
+        width: min(100%, 1100px);
+        margin: 0 auto 5rem;
+        padding-top: 1rem;
+      }
+
+      .plain-section-inner {
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .plain-kicker {
+        color: var(--pink);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .plain-title {
+        margin: 0 0 1rem;
+        font-family: 'Instrument Serif', serif;
+        font-style: normal;
+        font-weight: 400;
+        font-size: clamp(2.2rem, 4vw, 4.1rem);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        color: var(--panel);
+      }
+
+      .plain-text {
+        max-width: 760px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 1.08rem;
+        line-height: 1.7;
+      }
+
+      .plain-points {
+        list-style: none;
+        padding: 0;
+        margin: 1.75rem 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .plain-points li {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.98rem;
+        line-height: 1.6;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.45fr;
+        gap: 1.2rem;
+        align-items: stretch;
+        margin-top: 2.5rem;
+      }
+
+      .portfolio-tile {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        height: clamp(270px, 29vw, 430px);
+      }
+
+      .portfolio-tile img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.05) brightness(0.9);
+        transition: filter 0.4s ease;
+      }
+
+      .portfolio-tile--smaller {
+        height: clamp(270px, 29vw, 430px);
+      }
+
+      .portfolio-tile--large {
+        height: clamp(270px, 29vw, 430px);
+      }
+
+      .experience-section {
+        width: min(100%, 1100px);
+        margin: 0 auto 5rem;
+        padding-top: 1rem;
+      }
+
+      .experience-section-inner {
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .experience-kicker {
+        color: var(--pink);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .experience-title {
+        margin: 0 0 2rem;
+        font-family: 'Instrument Serif', serif;
+        font-style: normal;
+        font-weight: 400;
+        font-size: clamp(2.2rem, 4vw, 4.1rem);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        color: var(--panel);
+      }
+
+      .job-list {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .job-item {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .job-year {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        padding-top: 0.15rem;
+      }
+
+      .job-content {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .job-role {
+        margin: 0;
+        font-size: 1.4rem;
+        color: var(--panel);
+        font-family: 'Instrument Serif', serif;
+        letter-spacing: 0.02em;
+      }
+
+      .job-company {
+        margin: 0;
+        color: var(--pink);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .job-description {
+        margin: 0.5rem 0 0;
+        color: rgba(255, 255, 255, 0.74);
+        line-height: 1.7;
+        max-width: 720px;
+      }
+
+      .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .profile-card {
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .profile-card h4 {
+        margin: 0 0 0.85rem;
+        color: var(--panel);
+        font-family: 'Instrument Serif', serif;
+        font-size: clamp(1.7rem, 2vw, 2.4rem);
+        line-height: 1;
+      }
+
+      .profile-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .profile-card li {
+        color: rgba(255, 255, 255, 0.76);
+        line-height: 1.6;
+        font-size: 0.98rem;
+      }
+
+      .profile-card li strong {
+        color: var(--panel);
+        font-weight: 600;
+      }
+
+      .interests-section {
+        width: min(100%, 1200px);
+        margin: 0 auto 5rem;
+      }
+
+      .interests-section-inner {
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .interests-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(207, 207, 207, 0.9);
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        min-height: 520px;
+        overflow: hidden;
+        perspective: 1400px;
+      }
+
+      .interests-collage {
+        position: relative;
+        width: min(100%, 1000px);
+        height: 500px;
+        margin: 0 auto;
+        transform-style: preserve-3d;
+        transition: transform 0.1s ease-out;
+        will-change: transform;
+      }
+
+      .collage-photo {
+        position: absolute;
+        display: block;
+        overflow: hidden;
+        border-radius: 0;
+        border: none;
+        background: rgba(255,255,255,0.08);
+        opacity: 0.75;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        transition: transform 0.2s ease-out, box-shadow 0.25s ease-out, opacity 0.25s ease-out;
+        will-change: transform, box-shadow;
+      }
+
+      .collage-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.08) brightness(0.82);
+        opacity: 0.99;
+        transition: filter 0.4s ease;
+      }
+
+      .collage-photo:hover {
+        opacity: 1;
+      }
+
+      .collage-photo:hover img {
+        filter: grayscale(0%) contrast(1.05) brightness(1);
+      }
+
+      .about-visual:hover img {
+        filter: grayscale(0%) contrast(1.05) brightness(1);
+      }
+
+      .portfolio-tile:hover img {
+        filter: grayscale(0%) contrast(1.05) brightness(1);
+      }
+
+      .layer-back {
+        --parallax: 10;
+        --depth: 0px;
+        --tilt: 1;
+      }
+
+      .layer-mid {
+        --parallax: 20;
+        --depth: 75px;
+        --tilt: 1.6;
+      }
+
+      .layer-front {
+        --parallax: 32;
+        --depth: 150px;
+        --tilt: 2.4;
+      }
+
+      .layer-front .collage-photo,
+      .layer-front.collage-photo {
+        box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.55);
+      }
+
+      .photo-1 {
+        width: 175px;
+        height: 190px;
+        left: 5%;
+        top: 30px;
+        z-index: 6;
+      }
+
+      .photo-2 {
+        width: 155px;
+        height: 170px;
+        left: 22%;
+        top: 10px;
+        z-index: 6;
+      }
+
+      .photo-3 {
+        width: 210px;
+        height: 250px;
+        left: 34%;
+        top: 70px;
+        z-index: 5;
+      }
+
+      .photo-4 {
+        width: 170px;
+        height: 150px;
+        left: 62%;
+        top: 18px;
+        z-index: 3;
+      }
+
+      .photo-5 {
+        width: 180px;
+        height: 210px;
+        left: 72%;
+        top: 190px;
+        z-index: 4;
+      }
+
+      .photo-6 {
+        width: 150px;
+        height: 170px;
+        left: 44%;
+        top: 260px;
+        z-index: 2;
+      }
+
+      .photo-7 {
+        width: 200px;
+        height: 150px;
+        left: 12%;
+        top: 250px;
+        z-index: 6;
+      }
+
+      .photo-8 {
+        width: 170px;
+        height: 200px;
+        left: 51%;
+        top: 10px;
+        z-index: 1;
+        --parallax: 24;
+      }
+
+      .photo-9 {
+        width: 160px;
+        height: 180px;
+        left: 80%;
+        top: 45px;
+        z-index: 2;
+        --parallax: 30;
+      }
+
+      /* FOOTER */
+      .site-footer {
+        width: min(1500px, calc(100vw - 48px));
+        margin: 0 auto;
+        padding: 3rem 0 2.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 2rem;
+      }
+
+      .footer-brand {
+        font-family: 'Badeen Display', serif;
+        font-style: normal;
+        font-size: 1.6rem;
+        color: var(--panel);
+      }
+
+      .footer-tagline {
+        margin: 0.5rem 0 0;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+        max-width: 320px;
+        line-height: 1.6;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: clamp(2rem, 5vw, 4rem);
+      }
+
+      .footer-col h5 {
+        margin: 0 0 0.9rem;
+        color: var(--pink);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .footer-col a {
+        color: rgba(255, 255, 255, 0.72);
+        text-decoration: none;
+        font-size: 0.92rem;
+        transition: color 0.2s ease;
+      }
+
+      .footer-col a:hover {
+        color: var(--pink);
+      }
+
+      .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-bottom p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.82rem;
+      }
+
+      @media (max-width: 640px) {
+        .footer-links {
+          gap: 2rem;
+        }
+      }
+
+      .cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--cursor-size);
+        height: var(--cursor-size);
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.06);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+        transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+      }
+
+      .cursor::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        mix-blend-mode: difference;
+      }
+
+      .cursor.is-hovering {
+        width: var(--cursor-size-hover);
+        height: var(--cursor-size-hover);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .cursor.is-image {
+        width: var(--cursor-size-image);
+        height: var(--cursor-size-image);
+        background: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.72);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.12),
+          0 0 18px rgba(255, 255, 255, 0.12),
+          0 0 42px rgba(255, 255, 255, 0.09),
+          inset 0 0 14px rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(7px) saturate(1.15);
+        -webkit-backdrop-filter: blur(7px) saturate(1.15);
+      }
+
+      .cursor.is-image::before {
+        inset: 16px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08));
+        filter: blur(8px);
+        opacity: 0.9;
+      }
+
+      @media (pointer: coarse) {
+        html, body, a, button, [role="button"], .interactive {
+          cursor: auto;
+        }
+
+        .cursor {
+          display: none;
+        }
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="cursor" aria-hidden="true"></div>
+
+    <nav class="navbar">
+      <a href="#top" class="nav-logo interactive">JAIME</a>
+      <ul class="nav-links">
+        <li><a href="#about" class="interactive">About</a></li>
+        <li><a href="#work" class="interactive">Work</a></li>
+        <li><a href="#experience" class="interactive">Experience</a></li>
+        <li><a href="#interests" class="interactive">Interests</a></li>
+        <li><a href="#contact" class="interactive">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page">
+      <main class="hero" id="top">
+        <div class="hero-row">
+          <div class="hero-name-wrap">
+            <h1 class="hero-name interactive">JAIME</h1>
+          </div>
+        </div>
+
+        <div class="hero-sub interactive">Biomedical engineer</div>
+      </main>
+
+      <section class="about-wrap" id="about">
+        <div class="about-visual image-hover-target">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80" alt="Jaime portrait" />
+        </div>
+
+        <div class="about-box interactive-box">
+          <div class="about-content">
+            <span class="about-kicker">About me</span>
+            <h2 class="about-title">Designing practical innovation for healthcare.</h2>
+            <p class="about-text">
+              I’m Jaime, a biomedical engineer with a passion for translating complex ideas into thoughtful,
+              user-centered products. I work across research, design, and development to create solutions that
+              improve how people experience care and technology.
+            </p>
+          </div>
+        </div>
+
+        <section class="plain-section" id="work">
+          <div class="plain-section-inner">
+            <span class="plain-kicker">Approach</span>
+            <h3 class="plain-title">Human-centered engineering shaped by evidence, empathy, and clarity.</h3>
+            <p class="plain-text">
+              I approach every challenge by balancing scientific rigor with real-world usability. My goal is to turn
+              emerging technology into tools that feel intuitive, measurable, and genuinely helpful for the people
+              who rely on them every day.
+            </p>
+
+            <div class="portfolio-grid" aria-label="Portfolio gallery">
+              <a href="#" class="portfolio-tile portfolio-tile--smaller image-hover-target" aria-label="Project image one">
+                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80" alt="Project image one" />
+              </a>
+              <a href="#" class="portfolio-tile portfolio-tile--smaller image-hover-target" aria-label="Project image two">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&q=80" alt="Project image two" />
+              </a>
+              <a href="#" class="portfolio-tile portfolio-tile--large image-hover-target" aria-label="Project image three">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="Project image three" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="experience-section" id="experience">
+          <div class="experience-section-inner">
+            <span class="experience-kicker">Professional experience</span>
+            <h3 class="experience-title">Three roles shaping my engineering practice.</h3>
+
+            <div class="job-list">
+              <article class="job-item">
+                <div class="job-year">Aug 2025 — Present</div>
+                <div class="job-content">
+                  <p class="job-company">Medtronic · Madrid / CyL</p>
+                  <h4 class="job-role">Technical Consultant – Cardiac Ablation Solutions</h4>
+                  <p class="job-description">
+                    Provide expert clinical and technical support during cardiac electrophysiology procedures across Spain,
+                    supporting multiple catheters and devices alongside interventional cardiologists and electrophysiologists.
+                    Support integration and optimisation of the Affera cardiac mapping and navigation system, deliver real-time
+                    troubleshooting during complex ablation procedures, and contribute to physician onboarding and HCP training.
+                    Act as a key liaison between clinical teams and Medtronic’s medical affairs and commercial teams, translating
+                    field insights into product strategy.
+                  </p>
+                </div>
+              </article>
+
+              <article class="job-item">
+                <div class="job-year">Aug 2024 — Dec 2024<br />Mar 2025 — Jul 2025</div>
+                <div class="job-content">
+                  <p class="job-company">Hospital Clínico Universitario Valladolid – ICICOR · Valladolid, Spain</p>
+                  <h4 class="job-role">Biomedical Engineer – TAVI &amp; Cardiovascular Research</h4>
+                  <p class="job-description">
+                    Led development of 3D biomodels for ascending aorta analysis in pre- and post-TAVI patients, generating
+                    quantitative insights used by interventional cardiologists for procedural planning. Applied 3D image
+                    registration and deformation analysis to characterise aortic remodelling, conducted statistical analysis
+                    of patient outcomes, and collaborated with multidisciplinary clinical teams. Also developed an interactive
+                    anatomical and physiological simulator in Unity/C# for physician training and procedural rehearsal.
+                  </p>
+                </div>
+              </article>
+
+              <article class="job-item">
+                <div class="job-year">Jan 2024 — Jul 2024</div>
+                <div class="job-content">
+                  <p class="job-company">KTH Royal Institute of Technology · Stockholm, Sweden</p>
+                  <h4 class="job-role">Software Developer – Vascular Research</h4>
+                  <p class="job-description">
+                    Engineered custom software for Abdominal Aortic Aneurysm geometric feature extraction and 3D morphological
+                    analysis, supporting pre-operative planning research. Developed automated pipelines for processing patient
+                    CT data and visualising 3D aortic models across large patient cohorts, while collaborating with an
+                    international research team to enhance computational fluid simulation methodologies.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+        <div class="profile-grid">
+              <div class="profile-card">
+                <h4>Education</h4>
+                <ul>
+                  <li><strong>Bachelor’s Degree in Biomedical Engineering</strong><br />University of Valladolid · 2020–2024</li>
+                  <li><strong>Secondary Education – Science and Technology Track</strong><br />Colegio Nuestra Señora de Lourdes · 2018–2020</li>
+                  <li><strong>Senior Thesis</strong><br />“Geometric Feature Extraction and Analysis of Abdominal Aortic Aneurysms”</li>
+                </ul>
+              </div>
+
+              <div class="profile-card">
+                <h4>Community</h4>
+                <ul>
+                  <li><strong>Volunteer Social Assistant</strong><br />Asalvo · Valladolid, Spain</li>
+                  <li>Support community initiatives providing assistance to homeless individuals and disadvantaged families.</li>
+                  <li>Developed strong interpersonal and communication skills through direct interaction with vulnerable populations.</li>
+                </ul>
+              </div>
+
+              <div class="profile-card">
+                <h4>Awards</h4>
+                <ul>
+                  <li><strong>Sergio Marchionne Scholarship (2022)</strong><br />Awarded for outstanding academic excellence.</li>
+                  <li><strong>Runner-up, EBEC Valladolid 2022</strong><br />European BEST Engineering Competition – Team Design Challenge.</li>
+                  <li><strong>Cambridge English: C1 Advanced Certificate (CAE)</strong></li>
+                  <li><strong>Introduction to AI and Prompt Engineering (2025)</strong><br />Microsoft and Founderz.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="interests-section" id="interests">
+          <div class="interests-section-inner">
+            <div class="interests-box">
+              <div class="interests-collage" aria-label="Layered hobby collage">
+                <figure class="collage-photo layer-back photo-1 image-hover-target">
+                  <img src="swim.png" alt="Hobby image one" />
+                </figure>
+                <figure class="collage-photo layer-back photo-2 image-hover-target">
+                  <img src="portada-data.png" alt="Hobby image two" />
+                </figure>
+                <figure class="collage-photo layer-mid photo-3 image-hover-target">
+                  <img src="tlou2.png" alt="Hobby image three" />
+                </figure>
+                <figure class="collage-photo layer-mid photo-4 image-hover-target">
+                  <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=80" alt="Hobby image four" />
+                </figure>
+                <figure class="collage-photo layer-front photo-5 image-hover-target">
+                  <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80" alt="Hobby image five" />
+                </figure>
+                <figure class="collage-photo layer-mid photo-6 image-hover-target">
+                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Hobby image six" />
+                </figure>
+                <figure class="collage-photo layer-back photo-7 image-hover-target">
+                  <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80" alt="Hobby image seven" />
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="site-footer" id="contact">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">JAIME</div>
+            <p class="footer-tagline">Biomedical engineer designing practical, human-centered solutions for healthcare.</p>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-col">
+              <h5>Navigate</h5>
+              <ul>
+                <li><a href="#about" class="interactive">About</a></li>
+                <li><a href="#work" class="interactive">Work</a></li>
+                <li><a href="#experience" class="interactive">Experience</a></li>
+                <li><a href="#interests" class="interactive">Interests</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h5>Contact</h5>
+              <ul>
+                <li><a href="mailto:hello@jaime.com" class="interactive">jaimecriado02@gmail.com</a></li>
+                <li><a href="#" class="interactive">LinkedIn</a></li>
+                <li><a href="#" class="interactive">CV / Resume</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Jaime. All rights reserved.</p>
+          <p>Valladolid, Spain</p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const cursor = document.querySelector('.cursor');
+      const interactiveTargets = document.querySelectorAll('a, button, [role="button"], .interactive');
+      const slowZone = document.querySelector('.interactive-box');
+      const imageTargets = document.querySelectorAll('.image-hover-target');
+
+      if (window.matchMedia('(pointer: fine)').matches && cursor) {
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let cursorX = mouseX;
+        let cursorY = mouseY;
+        let speedFactor = 1;
+
+        const setCursorPosition = (event) => {
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+          speedFactor = slowZone && slowZone.matches(':hover') ? 0.25 : 1;
+        };
+
+        const animateCursor = () => {
+          cursorX += (mouseX - cursorX) * 0.18 * speedFactor;
+          cursorY += (mouseY - cursorY) * 0.18 * speedFactor;
+          cursor.style.left = `${cursorX}px`;
+          cursor.style.top = `${cursorY}px`;
+          requestAnimationFrame(animateCursor);
+        };
+
+        const removeHoverStates = () => {
+          cursor.classList.remove('is-hovering');
+          cursor.classList.remove('is-image');
+        };
+
+        window.addEventListener('pointermove', setCursorPosition);
+        requestAnimationFrame(animateCursor);
+
+        const collageBox = document.querySelector('.interests-box');
+        const collageContainer = document.querySelector('.interests-collage');
+        const collagePhotos = document.querySelectorAll('.collage-photo');
+
+        if (collageBox && collageContainer && collagePhotos.length) {
+          // Per-photo depth config, read once from CSS custom properties.
+          const photoConfigs = Array.from(collagePhotos).map((photo) => {
+            const styles = getComputedStyle(photo);
+            const parallax = Number(styles.getPropertyValue('--parallax')) || 18;
+            const depth = parseFloat(styles.getPropertyValue('--depth')) || 0;
+
+            return {
+              el: photo,
+              parallax,
+              depth,
+              state: { x: 0, y: 0 }
+            };
+          });
+
+          let targetNX = 0;
+          let targetNY = 0;
+          let rafRunning = false;
+
+          const updatePointer = (event) => {
+            const rect = collageBox.getBoundingClientRect();
+            const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1; // -1..1
+            const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1; // -1..1
+
+            targetNX = Math.max(-1, Math.min(1, nx));
+            targetNY = Math.max(-1, Math.min(1, ny));
+
+            if (!rafRunning) {
+              rafRunning = true;
+              requestAnimationFrame(renderCollage);
+            }
+          };
+
+          const renderCollage = () => {
+            let stillMoving = false;
+
+            photoConfigs.forEach((cfg) => {
+              const targetX = targetNX * cfg.parallax * 2.4;
+              const targetY = targetNY * cfg.parallax * 1.7;
+
+              cfg.state.x += (targetX - cfg.state.x) * 0.15;
+              cfg.state.y += (targetY - cfg.state.y) * 0.15;
+
+              cfg.el.style.transform =
+                `translate3d(${cfg.state.x.toFixed(2)}px, ${cfg.state.y.toFixed(2)}px, ${cfg.depth}px)`;
+
+              if (
+                Math.abs(targetX - cfg.state.x) > 0.05 ||
+                Math.abs(targetY - cfg.state.y) > 0.05
+              ) {
+                stillMoving = true;
+              }
+            });
+
+            if (stillMoving) {
+              requestAnimationFrame(renderCollage);
+            } else {
+              rafRunning = false;
+            }
+          };
+
+          const resetCollage = () => {
+            targetNX = 0;
+            targetNY = 0;
+
+            if (!rafRunning) {
+              rafRunning = true;
+              requestAnimationFrame(renderCollage);
+            }
+          };
+
+          collageBox.addEventListener('pointermove', updatePointer);
+          collageBox.addEventListener('pointerleave', resetCollage);
+        }
+
+        interactiveTargets.forEach((target) => {
+          target.addEventListener('pointerenter', () => cursor.classList.add('is-hovering'));
+          target.addEventListener('pointerleave', () => {
+            cursor.classList.remove('is-hovering');
+          });
+        });
+
+        if (slowZone) {
+          slowZone.addEventListener('pointerenter', () => {
+            cursor.classList.add('is-hovering');
+          });
+
+          slowZone.addEventListener('pointerleave', () => {
+            cursor.classList.remove('is-hovering');
+          });
+        }
+
+        if (imageTargets.length) {
+          imageTargets.forEach((target) => {
+            target.addEventListener('pointerenter', () => {
+              removeHoverStates();
+              cursor.classList.add('is-image');
+            });
+
+            target.addEventListener('pointerleave', () => {
+              cursor.classList.remove('is-image');
+            });
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
