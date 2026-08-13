@@ -3,13 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jaime Portfolio</title>
+    <title>Jaime Criado — Biomedical Engineer | Cardiac Devices & Clinical Research</title>
+    <meta name="description" content="Jaime Criado — biomedical engineer specializing in cardiac device support, TAVI research, and clinical simulation software. Based in Valladolid, Spain." />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jaime Criado — Biomedical Engineer" />
+    <meta property="og:description" content="Biomedical engineer working across cardiac device support, TAVI research, and clinical simulation." />
+    <meta property="og:image" content="https://yourdomain.com/preview.jpg" />
+    <meta property="og:url" content="https://yourdomain.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Update these two to your real domain once you deploy -->
+    <link rel="canonical" href="https://yourdomain.com" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Jaime Criado",
+      "jobTitle": "Biomedical Engineer",
+      "url": "https://yourdomain.com",
+      "email": "mailto:jaimecriado02@gmail.com",
+      "sameAs": ["https://www.linkedin.com/in/jaimecm02"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Valladolid",
+        "addressCountry": "ES"
+      }
+    }
+    </script>
+
     <style>
       @font-face {
         font-family: 'Badeen Display';
         src: url('./BadeenDisplay-Regular.ttf') format('truetype');
         font-weight: 400;
         font-style: normal;
+        font-display: swap;
       }
 
       @font-face {
@@ -17,6 +49,7 @@
         src: url('./InstrumentSerif-Italic.ttf') format('truetype');
         font-weight: 400;
         font-style: italic;
+        font-display: swap;
       }
 
       @font-face {
@@ -24,6 +57,7 @@
         src: url('./InstrumentSerif-Regular.ttf') format('truetype');
         font-weight: 400;
         font-style: normal;
+        font-display: swap;
       }
 
       :root {
@@ -48,7 +82,10 @@
         background: var(--bg);
         color: var(--text);
         font-family: 'Arial', sans-serif;
-        cursor: none;
+        /* Default cursor is a normal pointer. The custom dot cursor is opted
+           into via JS only after we've confirmed a fine pointer AND that the
+           script actually ran — see .custom-cursor-active below. This means
+           desktop users never lose their cursor if JS fails to load. */
       }
 
       body {
@@ -56,8 +93,39 @@
         overflow-x: hidden;
       }
 
-      a, button, [role="button"], .interactive {
+      /* Custom cursor is only enabled once JS adds this class to <html> */
+      html.custom-cursor-active,
+      html.custom-cursor-active a,
+      html.custom-cursor-active button,
+      html.custom-cursor-active [role="button"],
+      html.custom-cursor-active .interactive {
         cursor: none;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      [role="button"]:focus-visible,
+      .interactive:focus-visible {
+        outline: 2px solid var(--pink);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100px;
+        left: 12px;
+        z-index: 100;
+        background: var(--panel);
+        color: var(--bg);
+        padding: 0.75rem 1.25rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: top 0.2s ease;
+      }
+
+      .skip-link:focus {
+        top: 12px;
       }
 
       .page {
@@ -115,16 +183,77 @@
 
       .nav-toggle {
         display: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 10px;
+        cursor: pointer;
       }
 
-      @media (max-width: 640px) {
+      .nav-toggle-bar {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--panel);
+        position: relative;
+      }
+
+      .nav-toggle-bar::before,
+      .nav-toggle-bar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 18px;
+        height: 2px;
+        background: var(--panel);
+        transition: transform 0.2s ease;
+      }
+
+      .nav-toggle-bar::before { top: -6px; }
+      .nav-toggle-bar::after { top: 6px; }
+
+      .navbar.is-open .nav-toggle-bar { background: transparent; }
+      .navbar.is-open .nav-toggle-bar::before { transform: translateY(6px) rotate(45deg); }
+      .navbar.is-open .nav-toggle-bar::after { transform: translateY(-6px) rotate(-45deg); }
+
+      @media (max-width: 768px) {
+        .nav-toggle {
+          display: flex;
+        }
+
         .nav-links {
-          gap: 1rem;
+          position: fixed;
+          top: 68px;
+          left: 12px;
+          right: 12px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0;
+          background: rgba(9, 9, 11, 0.96);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 16px;
+          padding: 0.5rem;
+          transform: translateY(-12px);
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .navbar.is-open .nav-links {
+          transform: translateY(0);
+          opacity: 1;
+          pointer-events: auto;
         }
 
         .nav-links a {
-          font-size: 0.72rem;
-          letter-spacing: 0.08em;
+          display: block;
+          width: 100%;
+          padding: 0.85rem 0.75rem;
+          font-size: 0.85rem;
         }
       }
 
@@ -156,7 +285,7 @@
         margin: 0;
         font-family: 'Badeen Display', serif;
         font-style: normal;
-        font-size: clamp(7rem, 14vw, 19rem);
+        font-size: clamp(4.5rem, 14vw, 19rem);
         line-height: 0.72;
         letter-spacing: 0.02em;
         color: var(--panel);
@@ -167,15 +296,25 @@
         position: relative;
         z-index: 2;
         margin-top: 0.7rem;
-        margin-left: 44%;
-        display: inline-block;
+        display: block;
+        text-align: right;
         font-family: 'Instrument Serif', serif;
         font-style: italic;
         font-weight: 800;
-        font-size: clamp(2.4rem, 4.5vw, 6rem);
+        font-size: clamp(1.9rem, 4.5vw, 6rem);
         line-height: 0.9;
         color: var(--pink);
         letter-spacing: -0.04em;
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          min-height: 70vh;
+        }
+
+        .hero-sub {
+          text-align: center;
+        }
       }
 
       .about-wrap {
@@ -195,7 +334,7 @@
       .about-visual img {
         display: block;
         width: 100%;
-        height: clamp(220px, 34vw, 420px);
+        height: clamp(320px, 46vw, 620px);
         object-fit: cover;
         filter: grayscale(100%) contrast(1.05) brightness(0.9);
         transition: filter 0.4s ease;
@@ -239,8 +378,8 @@
         font-family: 'Instrument Serif', serif;
         font-style: normal;
         font-weight: 400;
-        font-size: clamp(2.5rem, 5vw, 5rem);
-        line-height: 0.9;
+        font-size: clamp(2.1rem, 5vw, 5rem);
+        line-height: 1;
         letter-spacing: 0.01em;
         color: var(--panel);
       }
@@ -278,8 +417,8 @@
         font-family: 'Instrument Serif', serif;
         font-style: normal;
         font-weight: 400;
-        font-size: clamp(2.2rem, 4vw, 4.1rem);
-        line-height: 0.95;
+        font-size: clamp(1.9rem, 4vw, 4.1rem);
+        line-height: 1.05;
         letter-spacing: 0.01em;
         color: var(--panel);
       }
@@ -318,13 +457,20 @@
       }
 
       .portfolio-tile {
-        display: block;
+        display: flex;
+        flex-direction: column;
         position: relative;
         overflow: hidden;
         border-radius: 22px;
         background: rgba(255, 255, 255, 0.03);
         border: 1px solid rgba(255, 255, 255, 0.12);
-        height: clamp(270px, 29vw, 430px);
+        text-decoration: none;
+      }
+
+      .portfolio-tile-media {
+        position: relative;
+        overflow: hidden;
+        height: clamp(220px, 26vw, 380px);
       }
 
       .portfolio-tile img {
@@ -336,12 +482,23 @@
         transition: filter 0.4s ease;
       }
 
-      .portfolio-tile--smaller {
-        height: clamp(270px, 29vw, 430px);
+      .portfolio-tile-caption {
+        padding: 1rem 1.1rem 1.2rem;
       }
 
-      .portfolio-tile--large {
-        height: clamp(270px, 29vw, 430px);
+      .portfolio-tile-caption h4 {
+        margin: 0 0 0.35rem;
+        color: var(--panel);
+        font-family: 'Instrument Serif', serif;
+        font-weight: 400;
+        font-size: 1.3rem;
+      }
+
+      .portfolio-tile-caption p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.92rem;
+        line-height: 1.55;
       }
 
       .experience-section {
@@ -369,8 +526,8 @@
         font-family: 'Instrument Serif', serif;
         font-style: normal;
         font-weight: 400;
-        font-size: clamp(2.2rem, 4vw, 4.1rem);
-        line-height: 0.95;
+        font-size: clamp(1.9rem, 4vw, 4.1rem);
+        line-height: 1.05;
         letter-spacing: 0.01em;
         color: var(--panel);
       }
@@ -440,8 +597,8 @@
         margin: 0 0 0.85rem;
         color: var(--panel);
         font-family: 'Instrument Serif', serif;
-        font-size: clamp(1.7rem, 2vw, 2.4rem);
-        line-height: 1;
+        font-size: clamp(1.5rem, 2vw, 2.4rem);
+        line-height: 1.1;
       }
 
       .profile-card ul {
@@ -560,78 +717,44 @@
         box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.55);
       }
 
-      .photo-1 {
-        width: 175px;
-        height: 190px;
-        left: 5%;
-        top: 30px;
-        z-index: 6;
-      }
+      .photo-1 { width: 175px; height: 190px; left: 5%; top: 30px; z-index: 6; }
+      .photo-2 { width: 155px; height: 170px; left: 22%; top: 10px; z-index: 6; }
+      .photo-3 { width: 210px; height: 250px; left: 34%; top: 70px; z-index: 5; }
+      .photo-4 { width: 170px; height: 150px; left: 62%; top: 18px; z-index: 3; }
+      .photo-5 { width: 180px; height: 210px; left: 72%; top: 190px; z-index: 4; }
+      .photo-6 { width: 150px; height: 170px; left: 44%; top: 260px; z-index: 2; }
+      .photo-7 { width: 200px; height: 150px; left: 12%; top: 250px; z-index: 6; }
+      .photo-8 { width: 170px; height: 200px; left: 51%; top: 10px; z-index: 1; --parallax: 24; }
+      .photo-9 { width: 160px; height: 180px; left: 80%; top: 45px; z-index: 2; --parallax: 30; }
 
-      .photo-2 {
-        width: 155px;
-        height: 170px;
-        left: 22%;
-        top: 10px;
-        z-index: 6;
-      }
+      /* Below tablet width, the absolute/parallax collage would overflow and
+         overlap on narrow screens (fixed pixel widths + percentage offsets
+         don't scale down safely). Switch to a simple wrapping grid instead. */
+      @media (max-width: 768px) {
+        .interests-box {
+          min-height: auto;
+          padding: 1.5rem 1rem;
+        }
 
-      .photo-3 {
-        width: 210px;
-        height: 250px;
-        left: 34%;
-        top: 70px;
-        z-index: 5;
-      }
+        .interests-collage {
+          position: static;
+          height: auto;
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.7rem;
+          transform: none !important;
+        }
 
-      .photo-4 {
-        width: 170px;
-        height: 150px;
-        left: 62%;
-        top: 18px;
-        z-index: 3;
-      }
-
-      .photo-5 {
-        width: 180px;
-        height: 210px;
-        left: 72%;
-        top: 190px;
-        z-index: 4;
-      }
-
-      .photo-6 {
-        width: 150px;
-        height: 170px;
-        left: 44%;
-        top: 260px;
-        z-index: 2;
-      }
-
-      .photo-7 {
-        width: 200px;
-        height: 150px;
-        left: 12%;
-        top: 250px;
-        z-index: 6;
-      }
-
-      .photo-8 {
-        width: 170px;
-        height: 200px;
-        left: 51%;
-        top: 10px;
-        z-index: 1;
-        --parallax: 24;
-      }
-
-      .photo-9 {
-        width: 160px;
-        height: 180px;
-        left: 80%;
-        top: 45px;
-        z-index: 2;
-        --parallax: 30;
+        .collage-photo {
+          position: static !important;
+          width: 100% !important;
+          height: 150px !important;
+          left: auto !important;
+          top: auto !important;
+          transform: none !important;
+          opacity: 1;
+        }
       }
 
       /* FOOTER */
@@ -667,6 +790,7 @@
 
       .footer-links {
         display: flex;
+        flex-wrap: wrap;
         gap: clamp(2rem, 5vw, 4rem);
       }
 
@@ -719,6 +843,39 @@
         }
       }
 
+      /* RESPONSIVE — stacking grids that would otherwise overflow on mobile */
+      @media (max-width: 900px) {
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .profile-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .plain-points {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .job-item {
+          grid-template-columns: 1fr;
+          gap: 0.4rem;
+        }
+
+        .about-visual {
+          margin-bottom: 3.5rem;
+        }
+
+        .plain-section,
+        .experience-section {
+          margin-bottom: 3.5rem;
+        }
+      }
+
       .cursor {
         position: fixed;
         top: 0;
@@ -732,7 +889,12 @@
         pointer-events: none;
         z-index: 9999;
         mix-blend-mode: difference;
+        opacity: 0;
         transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+      }
+
+      html.custom-cursor-active .cursor {
+        opacity: 1;
       }
 
       .cursor::before {
@@ -772,23 +934,37 @@
       }
 
       @media (pointer: coarse) {
-        html, body, a, button, [role="button"], .interactive {
-          cursor: auto;
+        .cursor {
+          display: none;
+        }
+      }
+
+      /* Respect users who've asked the OS for reduced motion: turn off the
+         cursor-follow animation, hover transitions, and collage parallax. */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
         }
 
         .cursor {
           display: none;
         }
       }
-
     </style>
   </head>
   <body>
+    <a href="#top" class="skip-link">Skip to main content</a>
     <div class="cursor" aria-hidden="true"></div>
 
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
       <a href="#top" class="nav-logo interactive">JAIME</a>
-      <ul class="nav-links">
+      <button type="button" class="nav-toggle interactive" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
         <li><a href="#about" class="interactive">About</a></li>
         <li><a href="#work" class="interactive">Work</a></li>
         <li><a href="#experience" class="interactive">Experience</a></li>
@@ -805,12 +981,12 @@
           </div>
         </div>
 
-        <div class="hero-sub interactive">Biomedical engineer</div>
+        <h2 class="hero-sub interactive">Biomedical engineer</h2>
       </main>
 
       <section class="about-wrap" id="about">
         <div class="about-visual image-hover-target">
-          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80" alt="Jaime portrait" />
+          <img src="ProfileImage.png" alt="Jaime portrait" />
         </div>
 
         <div class="about-box interactive-box">
@@ -836,14 +1012,32 @@
             </p>
 
             <div class="portfolio-grid" aria-label="Portfolio gallery">
-              <a href="#" class="portfolio-tile portfolio-tile--smaller image-hover-target" aria-label="Project image one">
-                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80" alt="Project image one" />
+              <a href="#" class="portfolio-tile image-hover-target">
+                <span class="portfolio-tile-media">
+                  <img src="foo4.gif" alt="Screen capture of project one" />
+                </span>
+                <span class="portfolio-tile-caption">
+                  <h4>Geometric Analysis of Abdominal Aortic Aneurysms</h4>
+                  <p>Segmented CT scans, built algorithms to extract aneurysm geometry, ran statistical analysis to identify the most predictive features, and visualized results in a custom dashboard.</p>
+                </span>
               </a>
-              <a href="#" class="portfolio-tile portfolio-tile--smaller image-hover-target" aria-label="Project image two">
-                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&q=80" alt="Project image two" />
+              <a href="#" class="portfolio-tile image-hover-target">
+                <span class="portfolio-tile-media">
+                  <img src="ecg.png" alt="Photo related to project two" />
+                </span>
+                <span class="portfolio-tile-caption">
+                  <h4>TAVI &amp; Pacemaker Risk — Membranous Septum Deformation</h4>
+                  <p>Studied membranous septum deformation across TAVI patients to explore its link to permanent pacemaker implantation, using the same CT segmentation, statistical analysis, and dashboard pipeline.</p>
+                </span>
               </a>
-              <a href="#" class="portfolio-tile portfolio-tile--large image-hover-target" aria-label="Project image three">
-                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="Project image three" />
+              <a href="#" class="portfolio-tile image-hover-target">
+                <span class="portfolio-tile-media">
+                  <img src="affera.png" alt="Affera cardiac mapping and navigation system" />
+                </span>
+                <span class="portfolio-tile-caption">
+                  <h4>Affera Mapping System</h4>
+                  <p>Supported integration and optimisation of the Affera cardiac mapping and navigation system during live ablation procedures.</p>
+                </span>
               </a>
             </div>
           </div>
@@ -938,25 +1132,25 @@
             <div class="interests-box">
               <div class="interests-collage" aria-label="Layered hobby collage">
                 <figure class="collage-photo layer-back photo-1 image-hover-target">
-                  <img src="swim.png" alt="Hobby image one" />
+                  <img src="swim.png" alt="Hobby image swimming pool" />
                 </figure>
                 <figure class="collage-photo layer-back photo-2 image-hover-target">
-                  <img src="portada-data.png" alt="Hobby image two" />
+                  <img src="portada-data.png" alt="Hobby image music" />
                 </figure>
                 <figure class="collage-photo layer-mid photo-3 image-hover-target">
-                  <img src="tlou2.png" alt="Hobby image three" />
+                  <img src="tlou2.png" alt="Hobby image TheLastOfUs2 video game" />
                 </figure>
                 <figure class="collage-photo layer-mid photo-4 image-hover-target">
-                  <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=80" alt="Hobby image four" />
+                  <img src="coding.png" alt="Hobby image coding" />
                 </figure>
                 <figure class="collage-photo layer-front photo-5 image-hover-target">
-                  <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80" alt="Hobby image five" />
+                  <img src="flowers.png" alt="Hobby image flowers" />
                 </figure>
                 <figure class="collage-photo layer-mid photo-6 image-hover-target">
-                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Hobby image six" />
+                  <img src="theweeknd.png" alt="Hobby image live music" />
                 </figure>
                 <figure class="collage-photo layer-back photo-7 image-hover-target">
-                  <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80" alt="Hobby image seven" />
+                  <img src="birken.png" alt="Hobby image fashion" />
                 </figure>
               </div>
             </div>
@@ -985,9 +1179,9 @@
             <div class="footer-col">
               <h5>Contact</h5>
               <ul>
-                <li><a href="mailto:hello@jaime.com" class="interactive">jaimecriado02@gmail.com</a></li>
-                <li><a href="#" class="interactive">LinkedIn</a></li>
-                <li><a href="#" class="interactive">CV / Resume</a></li>
+                <li><a href="mailto:jaimecriado02@gmail.com" class="interactive">jaimecriado02@gmail.com</a></li>
+                <li><a href="https://www.linkedin.com/in/jaimecm02" target="_blank" rel="noopener noreferrer" class="interactive">LinkedIn</a></li>
+                <li><a href="CV_JaimeCriado.pdf" class="interactive" target="_blank" rel="noopener noreferrer">CV / Resume</a></li>
               </ul>
             </div>
           </div>
@@ -1005,8 +1199,34 @@
       const interactiveTargets = document.querySelectorAll('a, button, [role="button"], .interactive');
       const slowZone = document.querySelector('.interactive-box');
       const imageTargets = document.querySelectorAll('.image-hover-target');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-      if (window.matchMedia('(pointer: fine)').matches && cursor) {
+      // Mobile nav toggle
+      const navbar = document.getElementById('navbar');
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      if (navbar && navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = navbar.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navbar.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Custom cursor: only activate once JS has actually run and we've
+      // confirmed a fine (mouse/trackpad) pointer and no motion-reduction
+      // preference. Otherwise the page keeps the normal system cursor.
+      if (hasFinePointer && !prefersReducedMotion && cursor) {
+        document.documentElement.classList.add('custom-cursor-active');
+
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
         let cursorX = mouseX;
@@ -1035,12 +1255,45 @@
         window.addEventListener('pointermove', setCursorPosition);
         requestAnimationFrame(animateCursor);
 
+        interactiveTargets.forEach((target) => {
+          target.addEventListener('pointerenter', () => cursor.classList.add('is-hovering'));
+          target.addEventListener('pointerleave', () => {
+            cursor.classList.remove('is-hovering');
+          });
+        });
+
+        if (slowZone) {
+          slowZone.addEventListener('pointerenter', () => {
+            cursor.classList.add('is-hovering');
+          });
+
+          slowZone.addEventListener('pointerleave', () => {
+            cursor.classList.remove('is-hovering');
+          });
+        }
+
+        if (imageTargets.length) {
+          imageTargets.forEach((target) => {
+            target.addEventListener('pointerenter', () => {
+              removeHoverStates();
+              cursor.classList.add('is-image');
+            });
+
+            target.addEventListener('pointerleave', () => {
+              cursor.classList.remove('is-image');
+            });
+          });
+        }
+      }
+
+      // Parallax collage: skip entirely on touch devices (no hover to drive
+      // it) and when the user has asked for reduced motion.
+      if (hasFinePointer && !prefersReducedMotion) {
         const collageBox = document.querySelector('.interests-box');
         const collageContainer = document.querySelector('.interests-collage');
         const collagePhotos = document.querySelectorAll('.collage-photo');
 
         if (collageBox && collageContainer && collagePhotos.length) {
-          // Per-photo depth config, read once from CSS custom properties.
           const photoConfigs = Array.from(collagePhotos).map((photo) => {
             const styles = getComputedStyle(photo);
             const parallax = Number(styles.getPropertyValue('--parallax')) || 18;
@@ -1060,8 +1313,8 @@
 
           const updatePointer = (event) => {
             const rect = collageBox.getBoundingClientRect();
-            const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1; // -1..1
-            const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1; // -1..1
+            const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
 
             targetNX = Math.max(-1, Math.min(1, nx));
             targetNY = Math.max(-1, Math.min(1, ny));
@@ -1112,36 +1365,6 @@
 
           collageBox.addEventListener('pointermove', updatePointer);
           collageBox.addEventListener('pointerleave', resetCollage);
-        }
-
-        interactiveTargets.forEach((target) => {
-          target.addEventListener('pointerenter', () => cursor.classList.add('is-hovering'));
-          target.addEventListener('pointerleave', () => {
-            cursor.classList.remove('is-hovering');
-          });
-        });
-
-        if (slowZone) {
-          slowZone.addEventListener('pointerenter', () => {
-            cursor.classList.add('is-hovering');
-          });
-
-          slowZone.addEventListener('pointerleave', () => {
-            cursor.classList.remove('is-hovering');
-          });
-        }
-
-        if (imageTargets.length) {
-          imageTargets.forEach((target) => {
-            target.addEventListener('pointerenter', () => {
-              removeHoverStates();
-              cursor.classList.add('is-image');
-            });
-
-            target.addEventListener('pointerleave', () => {
-              cursor.classList.remove('is-image');
-            });
-          });
         }
       }
     </script>
