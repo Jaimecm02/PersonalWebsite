@@ -297,7 +297,8 @@
         z-index: 2;
         margin-top: 0.7rem;
         display: block;
-        text-align: right;
+        text-align: center;
+        margin-left: 8%;
         font-family: 'Instrument Serif', serif;
         font-style: italic;
         font-weight: 800;
@@ -623,11 +624,33 @@
       .interests-section {
         width: min(100%, 1200px);
         margin: 0 auto 5rem;
+        padding-top: 1rem;
       }
 
       .interests-section-inner {
-        padding-top: 0;
-        border-top: none;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .interests-kicker {
+        color: var(--pink);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .interests-title {
+        margin: 0 0 2rem;
+        font-family: 'Instrument Serif', serif;
+        font-style: normal;
+        font-weight: 400;
+        font-size: clamp(1.9rem, 4vw, 4.1rem);
+        line-height: 1.05;
+        letter-spacing: 0.01em;
+        color: var(--panel);
+        max-width: 900px;
       }
 
       .interests-box {
@@ -637,11 +660,73 @@
         justify-content: center;
         background: rgba(207, 207, 207, 0.9);
         border: none;
-        border-radius: 0;
+        border-radius: 24px;
         padding: 0;
         min-height: 520px;
         overflow: hidden;
         perspective: 1400px;
+      }
+
+      /* Large watermark word that sits behind the collage, tying the visual
+         back to the hero's oversized-type treatment. */
+      .interests-heading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+        margin: 0;
+        font-family: 'Badeen Display', serif;
+        font-style: normal;
+        font-size: clamp(3.2rem, 10vw, 9rem);
+        line-height: 1;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: rgba(9, 9, 11, 0.14);
+        white-space: nowrap;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* Pink duplicate of the watermark, revealed only in a small radius
+         around the cursor via a mask — the rest of the word stays as the
+         plain dark version underneath. Sits in the same z-index layer as
+         the base word (0), so photos (z-index 1+) always paint above it. */
+      .interests-heading-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .interests-box.is-glowing .interests-heading-wrap {
+        opacity: 1;
+      }
+
+      .interests-heading-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        margin: 0;
+        font-family: 'Badeen Display', serif;
+        font-style: normal;
+        font-size: clamp(3.2rem, 10vw, 9rem);
+        line-height: 1;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--pink);
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      @media (max-width: 768px) {
+        .interests-heading-wrap {
+          display: none;
+        }
       }
 
       .interests-collage {
@@ -684,6 +769,37 @@
 
       .collage-photo:hover img {
         filter: grayscale(0%) contrast(1.05) brightness(1);
+      }
+
+      .collage-photo figcaption {
+        position: absolute;
+        left: 0.6rem;
+        bottom: 0.6rem;
+        z-index: 1;
+        padding: 0.3rem 0.7rem;
+        background: rgba(9, 9, 11, 0.72);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        border-radius: 999px;
+        color: var(--panel);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .collage-photo:hover figcaption {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (hover: none) {
+        .collage-photo figcaption {
+          opacity: 1;
+          transform: none;
+        }
       }
 
       .about-visual:hover img {
@@ -732,8 +848,17 @@
          don't scale down safely). Switch to a simple wrapping grid instead. */
       @media (max-width: 768px) {
         .interests-box {
+          flex-direction: column;
           min-height: auto;
           padding: 1.5rem 1rem;
+        }
+
+        .interests-heading {
+          position: static;
+          transform: none;
+          margin-bottom: 1rem;
+          font-size: clamp(2.4rem, 12vw, 4rem);
+          color: rgba(9, 9, 11, 0.55);
         }
 
         .interests-collage {
@@ -754,6 +879,10 @@
           top: auto !important;
           transform: none !important;
           opacity: 1;
+        }
+
+        .collage-photo figcaption {
+          font-size: 0.66rem;
         }
       }
 
@@ -1129,28 +1258,42 @@
 
         <section class="interests-section" id="interests">
           <div class="interests-section-inner">
+            <span class="interests-kicker">Off the clock</span>
+            <h3 class="interests-title">A few things that keep me curious outside the hospital.</h3>
+
             <div class="interests-box">
+              <p class="interests-heading" aria-hidden="true">Hobbies</p>
+              <div class="interests-heading-wrap" aria-hidden="true">
+                <p class="interests-heading-glow">Hobbies</p>
+              </div>
               <div class="interests-collage" aria-label="Layered hobby collage">
                 <figure class="collage-photo layer-back photo-1 image-hover-target">
                   <img src="swim.png" alt="Hobby image swimming pool" />
+                  <figcaption>Swimming</figcaption>
                 </figure>
                 <figure class="collage-photo layer-back photo-2 image-hover-target">
                   <img src="portada-data.png" alt="Hobby image music" />
+                  <figcaption>Music</figcaption>
                 </figure>
                 <figure class="collage-photo layer-mid photo-3 image-hover-target">
                   <img src="tlou2.png" alt="Hobby image TheLastOfUs2 video game" />
+                  <figcaption>Gaming</figcaption>
                 </figure>
                 <figure class="collage-photo layer-mid photo-4 image-hover-target">
                   <img src="coding.png" alt="Hobby image coding" />
+                  <figcaption>Coding</figcaption>
                 </figure>
                 <figure class="collage-photo layer-front photo-5 image-hover-target">
                   <img src="flowers.png" alt="Hobby image flowers" />
+                  <figcaption>Flowers</figcaption>
                 </figure>
                 <figure class="collage-photo layer-mid photo-6 image-hover-target">
                   <img src="theweeknd.png" alt="Hobby image live music" />
+                  <figcaption>Live music</figcaption>
                 </figure>
                 <figure class="collage-photo layer-back photo-7 image-hover-target">
                   <img src="birken.png" alt="Hobby image fashion" />
+                  <figcaption>Fashion</figcaption>
                 </figure>
               </div>
             </div>
@@ -1365,6 +1508,81 @@
 
           collageBox.addEventListener('pointermove', updatePointer);
           collageBox.addEventListener('pointerleave', resetCollage);
+        }
+
+        // Pink cursor-trail on the "Hobbies" watermark: every pointer move
+        // drops an ink dab at that spot; each dab shrinks and fades out on
+        // its own over ~650ms, so a trail of pink is left behind as the
+        // cursor moves rather than one shape chasing it. The layer sits at
+        // the same z-index as the base word, so the photo tiles (all
+        // z-index 1+) still paint above it untouched.
+        const headingWrap = document.querySelector('.interests-heading-wrap');
+
+        if (collageBox && headingWrap) {
+          const trailPoints = [];
+          const trailLife = 650; // ms for a single dab to fully fade
+          const maxRadius = 130; // px, size of a freshly dropped dab
+          let glowRafRunning = false;
+          let pointerInside = false;
+
+          const renderTrail = () => {
+            const now = performance.now();
+
+            while (trailPoints.length && now - trailPoints[0].t > trailLife) {
+              trailPoints.shift();
+            }
+
+            if (trailPoints.length) {
+              const layers = trailPoints
+                .map((p) => {
+                  const age = (now - p.t) / trailLife; // 0 = fresh, 1 = gone
+                  const radius = Math.max(6, maxRadius * (1 - age * 0.6));
+                  const coreStop = Math.max(0, 30 - age * 22);
+                  const edgeStop = Math.max(coreStop + 12, 78 - age * 48);
+                  return `radial-gradient(${radius.toFixed(0)}px circle at ${p.x.toFixed(1)}px ${p.y.toFixed(1)}px, #000 0%, #000 ${coreStop.toFixed(0)}%, transparent ${edgeStop.toFixed(0)}%)`;
+                })
+                .join(', ');
+
+              headingWrap.style.webkitMaskImage = layers;
+              headingWrap.style.maskImage = layers;
+            }
+
+            if (trailPoints.length || pointerInside) {
+              requestAnimationFrame(renderTrail);
+            } else {
+              glowRafRunning = false;
+              headingWrap.style.webkitMaskImage = 'none';
+              headingWrap.style.maskImage = 'none';
+            }
+          };
+
+          const ensureTrailRaf = () => {
+            if (!glowRafRunning) {
+              glowRafRunning = true;
+              requestAnimationFrame(renderTrail);
+            }
+          };
+
+          collageBox.addEventListener('pointerenter', () => {
+            pointerInside = true;
+          });
+
+          collageBox.addEventListener('pointermove', (event) => {
+            const rect = collageBox.getBoundingClientRect();
+            trailPoints.push({
+              x: event.clientX - rect.left,
+              y: event.clientY - rect.top,
+              t: performance.now()
+            });
+
+            collageBox.classList.add('is-glowing');
+            ensureTrailRaf();
+          });
+
+          collageBox.addEventListener('pointerleave', () => {
+            pointerInside = false;
+            collageBox.classList.remove('is-glowing');
+          });
         }
       }
     </script>
